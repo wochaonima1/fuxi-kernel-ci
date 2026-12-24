@@ -5,13 +5,15 @@ Drop-when: upstream turns CONFIG_KPM on for GKI builds
 The driver already carries kernel/kpm (compact loader, super_access) and the
 stock config keeps KALLSYMS_ALL and KPROBES on, but the option defaulted to n
 so 40971 Manager showed the KPM feature as unsupported. Default y to match the
-requested kernel feature set.
+requested kernel feature set. Drop the KALLSYMS_ALL select because
+gki_defconfig already sets it explicitly and a forced select makes
+savedefconfig diverge from that defconfig.
 ---
 diff --git a/kernel/Kconfig b/kernel/Kconfig
-index 0cc760f..d02340d 100644
+index 0cc760f..fa40655 100644
 --- a/kernel/Kconfig
 +++ b/kernel/Kconfig
-@@ -25,7 +25,7 @@ config KSU_DEBUG
+@@ -25,13 +25,12 @@ config KSU_DEBUG
  config KPM
      bool "Enable SukiSU KPM"
      depends on KSU && 64BIT
@@ -20,3 +22,9 @@ index 0cc760f..d02340d 100644
      help
        Enabling this option will activate the KPM feature of SukiSU.
        This option is suitable for scenarios where you need to force KPM to be enabled.
+       but it may affect system stability.
+     select KALLSYMS
+-    select KALLSYMS_ALL
+ 
+ menu "KernelSU - SUSFS"
+ config KSU_SUSFS
