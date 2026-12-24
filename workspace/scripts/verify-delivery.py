@@ -143,7 +143,7 @@ def verify_inventory(root):
     require(release.get('schema_version') == 1, 'Unsupported inventory schema')
     for key, expected in {'common_sha': identity['common_commit'], 'builtin_sha': identity['driver_commit'],
                           'susfs_sha': identity['susfs_commit'], 'manager_version': identity['manager_version_code'],
-                          'driver_version': identity['driver_version'], 'uapi_version': 2,
+                          'driver_version': identity['driver_version'], 'uapi_version': 5,
                           'profile_version': 4, 'susfs_version': identity['susfs_version']}.items():
         require(release.get(key) == expected, f'Incorrect release identity: {key}')
     actual_names = paths.keys() - {'RELEASE.json', 'SHA256SUMS'}
@@ -198,7 +198,7 @@ def verify_image(root):
                    if line.startswith('CONFIG_'))
     require(all(options.get(key) == 'y' for key in required), 'Required SUSFS/hardening feature disabled')
     require(options.get('CONFIG_LTO_CLANG_THIN', 'n') == 'n', 'ThinLTO must remain disabled')
-    require(options.get('CONFIG_KPM', 'n') == 'n', 'Unexpected KPM feature')
+    require(options.get('CONFIG_KPM', 'n') == 'y', 'KPM feature disabled')
     release = (root / 'kernel.release').read_text().strip()
     require(release == identity['kernel_release'],
             f'Incorrect kernel release {release}')

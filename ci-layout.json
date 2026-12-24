@@ -29,14 +29,14 @@
       "url": "https://github.com/SukiSU-Nova/SukiSU-Nova.git",
       "backup_urls": ["https://github.com/polarisxb/SukiSU-Ultra.git"],
       "branch": "main",
-      "commit": "904c60d18f026340ce38ca2d5a1da529aadcba1a",
+      "commit": "223897c72cc5c23b6fea84d6542aa8ef24459998",
       "tag": "v4.2.0",
       "apk": {
         "name": "SukiSU_v4.2.0_40900-release.apk",
         "sha256": "4ca9810e6355fbff0bbe4bf5ce159808e64a40d85987a11894030cd990a6bdf3"
       },
       "tag_commit": "85eb4a95b8a61d756ecf53b9c5785e48e1b15039",
-      "git_count": 3715
+      "git_count": 3786
     },
     "ndk": {
       "url": "https://android.googlesource.com/toolchain/prebuilts/ndk/r23",
@@ -59,13 +59,13 @@
     "manager": "patches/manager",
     "module": "patches/module"
   },
-  "kernel_release": "5.15.194-android13-8-gf4321180a397-suki40900-susfs230-r3",
+  "kernel_release": "5.15.194-android13-8-gf4321180a397-suki40971-susfs230-r4",
   "identity": {
-    "release_suffix": "r3",
-    "driver_version": 40900,
-    "driver_version_full": "v4.2.0-builtin-e2912817-susfs-local",
-    "manager_version_code": 40900,
-    "manager_version_name": "4.2.0-1-g904c60d1",
+    "release_suffix": "r4",
+    "driver_version": 40971,
+    "driver_version_full": "v4.2.0-builtin-e2912817-uapi5-40971",
+    "manager_version_code": 40971,
+    "manager_version_name": "4.2.0-72-g223897c7",
     "module_release": "R28",
     "module_local": "local3"
   },

@@ -44,7 +44,7 @@ def verify():
  common=ROOT/'kernel/common'
  if not (common/'drivers/kernelsu').is_symlink() or (common/'drivers/kernelsu').resolve()!=KERNEL.resolve():raise ValueError('Driver integration symlink absent or wrong')
  features=json.loads((ROOT/'configs/required-config.json').read_text())
- result={'passed':True,'kernel_source':identity['driver_commit'],'version':number,'full_version':full,'manager_version':identity['manager_version_code'],'upstream_version_formula':f"40000+{identity['manager_git_count']}(main{identity['manager_commit8']})-2815",'ioctl_handlers':len(entries),'ioctl_permissions':actual,'kpm_configuration':'disabled; handler remains conditional as upstream','susfs_root_only_control':True,'hook_architecture':'builtin SUSFS inline; ordinary setuid LSM registration excluded','susfs_features_required':[k for k,v in features.items() if k.startswith('CONFIG_KSU_SUSFS') and v=='y'],'runtime_verified':False}
+ result={'passed':True,'kernel_source':identity['driver_commit'],'version':number,'full_version':full,'manager_version':identity['manager_version_code'],'upstream_version_formula':f"40000+{identity['manager_git_count']}(main{identity['manager_commit8']})-2815",'ioctl_handlers':len(entries),'ioctl_permissions':actual,'kpm_configuration':'enabled by default (CONFIG_KPM=y)','susfs_root_only_control':True,'hook_architecture':'builtin SUSFS inline; ordinary setuid LSM registration excluded','susfs_features_required':[k for k,v in features.items() if k.startswith('CONFIG_KSU_SUSFS') and v=='y'],'runtime_verified':False}
  (ROOT/'reports/release-contract.json').write_text(json.dumps(result,indent=2)+'\n')
  print(json.dumps(result,indent=2))
  return 0

@@ -41,7 +41,7 @@ class DeliveryIdentityTests(unittest.TestCase):
             "manager_version": self.identity["manager_version_code"],
             "driver_version": self.identity["driver_version"],
             "susfs_version": self.identity["susfs_version"],
-            "uapi_version": 2, "profile_version": 4,
+            "uapi_version": 5, "profile_version": 4,
         })
 
     def test_repository_import_keeps_source_manifest_helpers_available(self):

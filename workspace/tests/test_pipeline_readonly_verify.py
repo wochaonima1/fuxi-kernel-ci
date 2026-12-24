@@ -58,7 +58,7 @@ class ReadonlyVerificationTests(unittest.TestCase):
             identity = {'common_sha': V.COMMON_SHA, 'builtin_sha': V.BUILTIN_SHA,
                         'susfs_sha': V.SUSFS_SHA, 'driver_version': V.IDENTITY['driver_version'],
                         'manager_version': V.IDENTITY['manager_version_code'],
-                        'uapi_version': 2, 'profile_version': 4, 'susfs_version': V.IDENTITY['susfs_version']}
+                        'uapi_version': 5, 'profile_version': 4, 'susfs_version': V.IDENTITY['susfs_version']}
             V.write_inventory(root, identity)
             before = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
                       for p in root.rglob('*') if p.is_file()}

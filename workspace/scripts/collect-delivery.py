@@ -266,7 +266,7 @@ def collect(root):
             identity = {'common_sha': build_identity['common_commit'], 'builtin_sha': build_identity['driver_commit'],
                         'susfs_sha': build_identity['susfs_commit'], 'manager_version': build_identity['manager_version_code'],
                         'driver_version': build_identity['driver_version'],
-                        'uapi_version': 2, 'profile_version': 4, 'susfs_version': build_identity['susfs_version'],
+                        'uapi_version': 5, 'profile_version': 4, 'susfs_version': build_identity['susfs_version'],
                         'created_at': datetime.now(timezone.utc).isoformat(),
                         'runtime_compatibility_verified': False, 'phone_operations': False}
             V.write_inventory(stage, identity)

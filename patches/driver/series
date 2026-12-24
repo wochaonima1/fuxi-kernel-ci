@@ -5,3 +5,5 @@
 0004-sucompat-match-the-susfs-hook-contract.patch
 0005-port-the-uname-and-cpu-spoof-ioctls-from-main.patch
 0006-cpu-spoof-only-spoof-the-reported-midr.patch
+0007-supercall-advance-uapi-to-5-with-event-services.patch
+0008-kconfig-enable-kpm-by-default.patch

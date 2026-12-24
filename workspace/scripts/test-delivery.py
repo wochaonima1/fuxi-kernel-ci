@@ -25,7 +25,7 @@ class DeliveryTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.identity = {'common_sha': V.COMMON_SHA, 'builtin_sha': V.BUILTIN_SHA,
                          'susfs_sha': V.SUSFS_SHA, 'manager_version': V.IDENTITY['manager_version_code'],
-                         'driver_version': V.IDENTITY['driver_version'], 'uapi_version': 2,
+                         'driver_version': V.IDENTITY['driver_version'], 'uapi_version': 5,
                          'profile_version': 4, 'susfs_version': V.IDENTITY['susfs_version']}
 
     def tearDown(self):

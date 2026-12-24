@@ -6,7 +6,7 @@ Upstream's customize.sh, action.sh and susfs-bin-update.sh download
 ksu_susfs from sidex15/susfs4ksu-binaries and install it if it runs, and
 susfs-bin-check.sh compares the installed helper with that download.
 This package ships the helper CI compiles from the kernel's own SUSFS
-commit instead. The installer requires driver 40900 and SUSFS v2.3.0,
+commit instead. The installer requires driver 40971 and SUSFS v2.3.0,
 checks the helper against @KSU_SUSFS_SHA256@ (export-dist.py fills in
 the digest) and no longer copies sus_su, which SUSFS 2.x dropped and
 this package does not ship. The action shows the SUSFS version and
@@ -167,7 +167,7 @@ index de683060632e432ae0a15859d1bbb0ad088de9fb..a6c062969902216a29b72897bb12746c
 -fi
 +# Pinned local adaptation: no network-selected root executable.
 +ksuver=$(${KSU_BIN} debug version | awk '{print $3}')
-+[ "$ksuver" = "40900" ] || abort "[!] This local package requires driver 40900."
++[ "$ksuver" = "40971" ] || abort "[!] This local package requires driver 40971."
 +PINNED_TOOL="${TMPDIR}/susfs/tools/ksu_susfs_arm64"
 +PINNED_TOOL_SHA=@KSU_SUSFS_SHA256@
 +actual_sha=$(sha256sum "$PINNED_TOOL" | awk '{print $1}')

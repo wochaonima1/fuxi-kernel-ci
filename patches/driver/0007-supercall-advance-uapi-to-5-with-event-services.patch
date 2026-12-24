@@ -1,0 +1,76 @@
+Subject: supercall: advance UAPI to 5 and add EVENT_SERVICES
+Upstream-Status: Pending [forward-port of the main 223897c7 UAPI 5 contract]
+Drop-when: driver moves to SukiSU-Nova builtin at UAPI 5 or newer
+
+Manager 40971 (main 223897c7) speaks UAPI 5. Expose KERNEL_SU_UAPI_VERSION 5,
+EVENT_SERVICES (report_event returns 1 the first time so ksud runs its late
+services and 0 afterwards; the latch resets on post-fs-data) and
+KSU_GET_INFO_FLAG_BUNDLED (never set for the builtin driver, as on main).
+---
+diff --git a/kernel/include/uapi/supercall.h b/kernel/include/uapi/supercall.h
+index 5684476..e66ec23 100644
+--- a/kernel/include/uapi/supercall.h
++++ b/kernel/include/uapi/supercall.h
+@@ -13,7 +13,10 @@
+ #endif
+ 
+ // 2: allowlist v4 root profile flag
+-DECLARE(__u32, KERNEL_SU_UAPI_VERSION, 2);
++// 3: scoped su-session driver fd
++// 4: add KSU_GET_INFO_FLAG_BUNDLED
++// 5: add EVENT_SERVICES with a start/skip result
++DECLARE(__u32, KERNEL_SU_UAPI_VERSION, 5);
+ 
+ /* Magic numbers for reboot hook to install fd */
+ DECLARE(__u32, KSU_INSTALL_MAGIC1, 0xDEADBEEF);
+@@ -27,11 +30,13 @@ struct ksu_become_daemon_cmd {
+ DECLARE(__u32, EVENT_POST_FS_DATA, 1);
+ DECLARE(__u32, EVENT_BOOT_COMPLETED, 2);
+ DECLARE(__u32, EVENT_MODULE_MOUNTED, 3);
++DECLARE(__u32, EVENT_SERVICES, 4);
+ 
+ DECLARE(__u32, KSU_GET_INFO_FLAG_LKM, (1U << 0));
+ DECLARE(__u32, KSU_GET_INFO_FLAG_MANAGER, (1U << 1));
+ DECLARE(__u32, KSU_GET_INFO_FLAG_LATE_LOAD, (1U << 2));
+ DECLARE(__u32, KSU_GET_INFO_FLAG_PR_BUILD, (1U << 3));
++DECLARE(__u32, KSU_GET_INFO_FLAG_BUNDLED, (1U << 4));
+ 
+ struct ksu_get_info_cmd {
+     __u32 version; /* Output: KERNEL_SU_VERSION */
+diff --git a/kernel/supercall/dispatch.c b/kernel/supercall/dispatch.c
+index acbc24d..6a96bd0 100644
+--- a/kernel/supercall/dispatch.c
++++ b/kernel/supercall/dispatch.c
+@@ -58,6 +58,7 @@ static int do_get_info_legacy(void __user *arg)
+ 
+ static int do_report_event(void __user *arg)
+ {
++    static bool services_started = false;
+     struct ksu_report_event_cmd cmd;
+ 
+     if (copy_from_user(&cmd, arg, sizeof(cmd))) {
+@@ -67,6 +68,8 @@ static int do_report_event(void __user *arg)
+     switch (cmd.event) {
+     case EVENT_POST_FS_DATA: {
+         static bool post_fs_data_lock = false;
++        // Reset for emulated soft reboot
++        services_started = false;
+         if (!post_fs_data_lock) {
+             post_fs_data_lock = true;
+             pr_info("post-fs-data triggered\n");
+@@ -91,6 +94,15 @@ static int do_report_event(void __user *arg)
+         on_module_mounted();
+         break;
+     }
++    case EVENT_SERVICES: {
++        if (services_started) {
++            pr_info("services already started, skipping\n");
++            return 0;
++        }
++        services_started = true;
++        pr_info("services triggered\n");
++        return 1;
++    }
+     default:
+         break;
+     }
